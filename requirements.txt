@@ -1,0 +1,11 @@
+Flask
+Flask-WTF
+python-dotenv
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+joblib
+reportlab
+pytest

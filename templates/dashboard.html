@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block page_title %}Overview{% endblock %}
+{% block content %}
+<section class="hero-band"><div><h2>Welcome back, {{ current_user.username }}.</h2><p>Your workspace for exploring the saved machine-learning model.</p></div><img class="dashboard-visual" src="{{ url_for('static', filename='images/dataset-visual.svg') }}" alt="Cell and dataset chart illustration"><span class="hero-badge">{{ evaluation.selection.selected_model }} · SELECTED MODEL</span></section>
+<div class="notice"><span class="notice-mark">i</span><span><strong>Research prototype only.</strong> Outputs are model estimates and must not be used for screening, diagnosis, treatment, or medical decisions.</span></div>
+<div class="grid stat-grid">
+  <article class="card stat-card"><span class="stat-dot"></span><div class="stat-label">YOUR SAVED PREDICTIONS</div><div class="stat-value">{{ total }}</div><div class="stat-note">Stored in this local app database</div></article>
+  <article class="card stat-card"><span class="stat-dot green"></span><div class="stat-label">BENIGN CLASS OUTPUTS</div><div class="stat-value">{{ benign_count }}</div><div class="stat-note">From your saved predictions</div></article>
+  <article class="card stat-card"><span class="stat-dot red"></span><div class="stat-label">MALIGNANT CLASS OUTPUTS</div><div class="stat-value">{{ malignant_count }}</div><div class="stat-note">From your saved predictions</div></article>
+  <article class="card stat-card"><span class="stat-dot"></span><div class="stat-label">HELD-OUT ACCURACY</div><div class="stat-value">{{ "%.1f"|format(selected_metrics.accuracy * 100) }}%</div><div class="stat-note">Dataset evaluation, not personal accuracy</div></article>
+</div>
+<div class="grid two-col">
+  <section class="card"><div class="section-head"><h2>Recent prediction activity</h2><a href="{{ url_for('history') }}">View history →</a></div>
+    {% if recent %}<div class="table-wrap"><table><thead><tr><th>Output</th><th>Malignant probability</th><th>Model</th><th>Saved at</th></tr></thead><tbody>{% for item in recent %}<tr><td><span class="badge {% if item.predicted_class == 'Malignant' %}malignant{% endif %}">{{ item.predicted_class }}</span></td><td>{{ "%.1f"|format(item.probabilities.Malignant * 100) }}%</td><td>{{ item.model_name }}</td><td>{{ item.created_at[:16]|replace('T',' ') }} UTC</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><strong>No saved predictions yet</strong>Try a public dataset sample to explore the workspace.<br><br><a class="button small" href="{{ url_for('predict', sample='benign') }}">Load sample</a></div>{% endif %}
+  </section>
+  <section class="card"><div class="section-head"><h2>Quick start</h2></div><div class="metric-list"><div class="metric-row"><span>1 · Try a dataset example</span><a class="link-muted" href="{{ url_for('predict', sample='benign') }}">Benign sample →</a></div><div class="metric-row"><span>2 · Upload a spreadsheet</span><a class="link-muted" href="{{ url_for('batch_predict') }}">CSV predictions →</a></div><div class="metric-row"><span>3 · Review your predictions</span><a class="link-muted" href="{{ url_for('history') }}">Open history →</a></div><div class="metric-row"><span>4 · Explore model metrics</span><a class="link-muted" href="{{ url_for('analytics') }}">View analytics →</a></div></div><p class="helper" style="margin-top:16px">The sample links use rows from the included public dataset for learning how the software works.</p></section>
+</div>
+{% endblock %}

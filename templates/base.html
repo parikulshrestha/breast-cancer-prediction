@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Breast Cancer Project{% endblock %} · Breast Cancer Project</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/visuals.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell {% if not current_user %}auth-shell{% endif %}">
+    {% if current_user %}
+      <aside class="sidebar">
+        <a class="brand" href="{{ url_for('dashboard') }}"><span>Breast Cancer Project<small>Prediction workspace</small></span></a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>▦</span> Overview</a>
+          <a class="nav-link {% if request.endpoint == 'predict' %}active{% endif %}" href="{{ url_for('predict') }}"><span>＋</span> New prediction</a>
+          <a class="nav-link {% if request.endpoint in ['batch_predict', 'batch_results'] %}active{% endif %}" href="{{ url_for('batch_predict') }}"><span>⇧</span> CSV predictions</a>
+          <a class="nav-link {% if request.endpoint in ['history', 'delete_prediction'] %}active{% endif %}" href="{{ url_for('history') }}"><span>◷</span> Prediction history</a>
+          <a class="nav-link {% if request.endpoint == 'analytics' %}active{% endif %}" href="{{ url_for('analytics') }}"><span>▤</span> Analytics</a>
+        </nav>
+        <div class="nav-label nav-label-spaced">PROJECT</div>
+        <nav class="side-nav">
+          <a class="nav-link {% if request.endpoint == 'model_info' %}active{% endif %}" href="{{ url_for('model_info') }}"><span>◈</span> Model & dataset</a>
+          <a class="nav-link {% if request.endpoint == 'profile' %}active{% endif %}" href="{{ url_for('profile') }}"><span>⚙</span> Profile settings</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-note"><strong>Research prototype</strong><br>Not a clinical diagnostic tool.</div>
+          <div class="sidebar-user"><span class="avatar">{{ current_user.username[:1]|upper }}</span><span class="user-name">{{ current_user.username }}<small>{{ current_user.email }}</small></span></div>
+          <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout-button" type="submit">Sign out</button></form>
+        </div>
+      </aside>
+    {% endif %}
+    <main class="main-area">
+      {% if current_user %}
+        <header class="topbar"><div><span class="eyebrow">BREAST CANCER PREDICTION SYSTEM</span><div class="topbar-title">{% block page_title %}{% endblock %}</div></div><div style="display:flex;align-items:center;gap:12px"><a class="topbar-profile" href="{{ url_for('profile') }}">{{ current_user.username[:1]|upper }}</a><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout-button" type="submit">Sign out</button></form></div></header>
+      {% endif %}
+      <div class="page-content {% if not current_user %}auth-content{% endif %}">
+        {% for category, message in get_flashed_messages(with_categories=true) %}<div class="flash flash-{{ category }}" role="status">{{ message }}</div>{% endfor %}
+        {% block content %}{% endblock %}
+        {% if current_user %}<footer class="site-footer">Research prototype only · Not for diagnosis or medical decision-making</footer>{% endif %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>

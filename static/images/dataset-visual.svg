@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" fill="none">
+  <defs><linearGradient id="bg" x1="42" y1="19" x2="378" y2="238" gradientUnits="userSpaceOnUse"><stop stop-color="#f6effb"/><stop offset="1" stop-color="#fbf4f6"/></linearGradient><linearGradient id="cell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7b7e8"/><stop offset="1" stop-color="#a477c6"/></linearGradient></defs>
+  <rect x="1" y="1" width="418" height="248" rx="19" fill="url(#bg)" stroke="#eee4f4"/>
+  <circle cx="112" cy="126" r="62" fill="#fff" stroke="#eadbef" stroke-width="2"/><circle cx="112" cy="126" r="46" fill="#f4e8f4"/>
+  <g stroke="#bd91cf" stroke-width="2"><path d="m112 80 18 18-8 20 20 11-7 21-23-2-12 21-19-10 2-22-20-11 9-20 22 5z"/><path d="m112 80 2 92m-40-46h78m-62-33 45 62m-2-64-44 63" opacity=".65"/></g>
+  <g fill="url(#cell)" stroke="#fff" stroke-width="2"><circle cx="112" cy="80" r="8"/><circle cx="130" cy="98" r="8"/><circle cx="122" cy="118" r="8"/><circle cx="142" cy="129" r="8"/><circle cx="135" cy="150" r="8"/><circle cx="112" cy="148" r="8"/><circle cx="100" cy="169" r="8"/><circle cx="81" cy="159" r="8"/><circle cx="83" cy="137" r="8"/><circle cx="63" cy="126" r="8"/><circle cx="72" cy="106" r="8"/><circle cx="94" cy="111" r="8"/></g>
+  <circle cx="112" cy="126" r="17" fill="#8e62ac" opacity=".92"/><circle cx="112" cy="126" r="7" fill="#e8c8e8"/>
+  <path d="m157 169 42 40" stroke="#8e62ac" stroke-width="13" stroke-linecap="round"/><path d="m151 163 39 37" stroke="#d9bddf" stroke-width="7" stroke-linecap="round"/>
+  <rect x="222" y="52" width="148" height="147" rx="14" fill="#fff" stroke="#ebe5ee"/>
+  <rect x="241" y="72" width="74" height="7" rx="3.5" fill="#6b4a88" opacity=".8"/><rect x="241" y="86" width="104" height="4" rx="2" fill="#c5bdcd"/>
+  <path d="M243 161v-20h15v20m9 0v-36h15v36m9 0v-28h15v28m9 0v-51h15v51m9 0v-40h15v40" fill="#d8c4e5"/>
+  <path d="M239 163h112" stroke="#c9c4d0" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="342" cy="73" r="5" fill="#e6a1ba"/>
+</svg>
