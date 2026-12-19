@@ -35,3 +35,8 @@ py -m venv .venv
 Accounts and prediction history are stored in the local SQLite database under `database/`. The saved model and its metadata are under `models/`; training, preprocessing, and evaluation scripts are under `src/`.
 
 The `.env` file holds the local Flask secret key. Keep it private and do not include it in public project archives.
+
+
+## Live Demo
+
+[View Live Project](https://breast-cancer-prediction-3-n6wd.onrender.com)
